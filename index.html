@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Довідник</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Онлайн CSS довідник</h1>
+
+    <input type="text" id="search" placeholder="🔎 Пошук CSS властивості...">
+</header>
+
+<nav>
+    <button onclick="scrollTo('background')">background</button>
+    <button onclick="scrollTo('color')">color</button>
+    <button onclick="scrollTo('margin')">margin</button>
+    <button onclick="scrollTo('padding')">padding</button>
+    <button onclick="scrollTo('border')">border</button>
+    <button onclick="scrollTo('width')">width</button>
+    <button onclick="scrollTo('height')">height</button>
+    <button onclick="scrollTo('font-size')">font-size</button>
+    <button onclick="scrollTo('text-align')">text-align</button>
+    <button onclick="scrollTo('display')">display</button>
+    <button onclick="scrollTo('position')">position</button>
+    <button onclick="scrollTo('box-shadow')">box-shadow</button>
+    <button onclick="scrollTo('transition')">transition</button>
+    <button onclick="scrollTo('transform')">transform</button>
+</nav>
+
+<main id="content">
+
+<!-- BACKGROUND -->
+<section id="background" class="card">
+    <h2>background</h2>
+    <p>Задає фон елемента.</p>
+
+    <pre>body { background: lightblue; }</pre>
+
+    <div class="demo bg-demo">Фон</div>
+</section>
+
+<!-- COLOR -->
+<section id="color" class="card">
+    <h2>color</h2>
+    <p>Змінює колір тексту.</p>
+
+    <pre>h1 { color: red; }</pre>
+
+    <div class="demo color-demo">Текст</div>
+</section>
+
+<!-- MARGIN -->
+<section id="margin" class="card">
+    <h2>margin</h2>
+    <p>Зовнішні відступи.</p>
+
+    <pre>div { margin: 20px; }</pre>
+
+    <div class="demo margin-demo">Margin</div>
+</section>
+
+<!-- PADDING -->
+<section id="padding" class="card">
+    <h2>padding</h2>
+    <p>Внутрішні відступи.</p>
+
+    <pre>div { padding: 20px; }</pre>
+
+    <div class="demo padding-demo">Padding</div>
+</section>
+
+<!-- BORDER -->
+<section id="border" class="card">
+    <h2>border</h2>
+    <p>Рамка елемента.</p>
+
+    <pre>div { border: 2px solid black; }</pre>
+
+    <div class="demo border-demo">Border</div>
+</section>
+
+<!-- WIDTH -->
+<section id="width" class="card">
+    <h2>width</h2>
+    <p>Ширина елемента.</p>
+
+    <pre>div { width: 200px; }</pre>
+
+    <div class="demo width-demo">Width</div>
+</section>
+
+<!-- HEIGHT -->
+<section id="height" class="card">
+    <h2>height</h2>
+    <p>Висота елемента.</p>
+
+    <pre>div { height: 100px; }</pre>
+
+    <div class="demo height-demo">Height</div>
+</section>
+
+<!-- FONT SIZE -->
+<section id="font-size" class="card">
+    <h2>font-size</h2>
+    <p>Розмір тексту.</p>
+
+    <pre>p { font-size: 24px; }</pre>
+
+    <div class="demo font-demo">Text</div>
+</section>
+
+<!-- TEXT ALIGN -->
+<section id="text-align" class="card">
+    <h2>text-align</h2>
+    <p>Вирівнювання тексту.</p>
+
+    <pre>h1 { text-align: center; }</pre>
+
+    <div class="demo align-demo">Centered text</div>
+</section>
+
+<!-- DISPLAY -->
+<section id="display" class="card">
+    <h2>display</h2>
+    <p>Тип відображення.</p>
+
+    <pre>div { display: flex; }</pre>
+
+    <div class="demo display-demo">Flex</div>
+</section>
+
+<!-- POSITION -->
+<section id="position" class="card">
+    <h2>position</h2>
+    <p>Позиціонування елемента.</p>
+
+    <pre>div { position: relative; }</pre>
+
+    <div class="demo position-demo">Position</div>
+</section>
+
+<!-- BOX SHADOW -->
+<section id="box-shadow" class="card">
+    <h2>box-shadow</h2>
+    <p>Тінь елемента.</p>
+
+    <pre>div { box-shadow: 0 0 10px gray; }</pre>
+
+    <div class="demo shadow-demo">Shadow</div>
+</section>
+
+<!-- TRANSITION -->
+<section id="transition" class="card">
+    <h2>transition</h2>
+    <p>Плавні зміни.</p>
+
+    <pre>div { transition: 0.3s; }</pre>
+
+    <div class="demo transition-demo">Hover me</div>
+</section>
+
+<!-- TRANSFORM -->
+<section id="transform" class="card">
+    <h2>transform</h2>
+    <p>Зміна форми.</p>
+
+    <pre>div { transform: rotate(10deg); }</pre>
+
+    <div class="demo transform-demo">Rotate</div>
+</section>
+
+</main>
+<script>
+
+// Плавний скрол
+function scrollTo(id){
+    document.getElementById(id).scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+// Пошук
+document.getElementById("search").addEventListener("keyup", function(){
+
+    let value = this.value.toLowerCase();
+    let sections = document.querySelectorAll(".card");
+
+    sections.forEach(sec => {
+        sec.style.display = sec.textContent.toLowerCase().includes(value)
+        ? "block"
+        : "none";
+    });
+
+});
+
+</script>
+
+</body>
+</html>
